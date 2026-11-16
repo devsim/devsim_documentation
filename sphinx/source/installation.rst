@@ -21,7 +21,7 @@ Install |python|
 ================
 
 
-A |python| version of 3.7 or higher is needed to run |devsim|.  This requirement is often met by the default installations of the above systems.  In addition, it is possible to download other |python| versions online.  Popular distributions of |python| are listed in :numref:`python_distros`.
+A |python| version of 3.9 or higher is needed to run |devsim|.  This requirement is often met by the default installations of the above systems.  In addition, it is possible to download other |python| versions online.  Popular distributions of |python| are listed in :numref:`python_distros`.
 
 .. _python_distros:
 

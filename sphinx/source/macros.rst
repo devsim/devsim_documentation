@@ -39,7 +39,6 @@
 
 .. |python| replace:: ``Python``
 .. |pythonthree| replace:: ``Python 3``
-.. |pythonthreeseven| replace:: ``Python 3.7``
 .. |pythonthreenine| replace:: ``Python 3.9``
 .. |symdiff| replace:: ``SYMDIFF``
 .. |superlu| replace:: ``SuperLU``
