@@ -1,3 +1,6 @@
+class error(Exception):
+    """General exception from package"""
+    ...
 
 def add_circuit_node (**kwargs):
     '''

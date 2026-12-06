@@ -364,6 +364,11 @@ with open(filename, "w") as ofh:
 
 filename="devsim.py"
 with open(filename, "w") as ofh:
+    # Put exception declaration here, make more portable later
+    ofh.write('''class error(Exception):
+    """General exception from package"""
+    ...
+''')
     for command in Commands:
         printPyDoc(ofh, command)
 
@@ -404,6 +409,15 @@ Command Reference
         for method in methods:
             ofh.write(".. autofunction:: %s\n" % (method,))
         ofh.write('\n\n')
+
+    ofh.write('''
+Exceptions
+==========
+
+.. autoexception:: devsim.error
+   :no-members:
+''')
+
 
 
 

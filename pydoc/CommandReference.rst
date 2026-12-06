@@ -195,3 +195,9 @@ Commands for simulation
 .. autofunction:: solve
 
 
+
+Exceptions
+==========
+
+.. autoexception:: devsim.error
+   :no-members:
