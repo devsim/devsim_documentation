@@ -12,6 +12,104 @@ Introduction
 |devsim| download and installation instructions are located in :ref:`sec__installation`.  The following sections list bug fixes and enhancements over time.  Contact information is listed in :ref:`Contact`.
 A file named ``CHANGES.md`` is now distributed with |devsim|, which can contain additional details concerning a new release.
 
+Version 2.13.0
+==============
+
+Correct Fermi integral approximations
+-------------------------------------
+
+* [#183](https://github.com/devsim/devsim/issues/183)
+
+Corrected the inverse Fermi approximation coefficients and the derivative of its high-density expansion. Added ``testing/Fermi2.py`` and ``testing/Fermi2_float128.py`` to compare the inverse approximation against an ``mpmath`` reference and report round-trip results for standard and extended precision.
+
+Thanks to [@wonjangchoi](https://github.com/wonjangchoi) for reporting this issue and providing a test case.
+
+Meshing
+-------
+
+Signed triangle edge coupling
+-----------------------------
+
+* [#182](https://github.com/devsim/devsim/issues/182)
+
+For 2D triangular meshes, ``ElementEdgeCouple`` now reports negative coupling values and the number of affected elements. Values remain unsigned by default. To retain their signs, set the following parameter:
+
+.. code-block:: none
+
+    devsim.set_parameter(name="signed_element_edge_couple", value=True)
+
+immediately before a device is created or its models are evaluated.  See :ref:`parameters__behavior` for this and other parameters controlling simulator behavior.
+
+Signed coupling can help address issues with obtuse triangles in Delaunay meshes, but is not guaranteed to work in all situations.  Please note that dependent models such as ``EdgeCouple`` and ``NodeVolume`` will also be signed.  This feature is not implemented for cylindrical simulation.
+
+The test ``testing/repro_signed_couples_2d.py`` has been added to verify behavior.
+
+Thanks to [@benvial](https://github.com/benvial) for reporting this issue and providing a test case.
+
+3D: NodeVolume/ElementEdgeCouple use unsigned areas - control volumes sum to more than the device volume when a tetrahedron's circumcenter is outside the element
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+* [#171](https://github.com/devsim/devsim/issues/171)
+
+For 3D tetrahedral meshes, ``ElementEdgeCouple`` now calculated negative coupling values.  Values remain unsigned by default. To retain their signs, use
+
+.. code-block:: none
+
+    devsim.set_parameter(name="signed_element_edge_couple", value=True)
+
+immediately before a device is created or its models are evaluated.  See :ref:`parameters__behavior` for this and other parameters controlling simulator behavior.
+
+Signed coupling can help address issues when the circumcenter is outside the tetrahedron in Delaunay meshes, but is not guaranteed to work in all situations.  Please note that dependent models such as ``EdgeCouple`` and ``NodeVolume`` will also be signed.
+
+The test ``testing/repro_nodevolume_3d.py`` has been added to verify behavior.
+
+Thanks to [@alexlegoshin](https://github.com/alexlegoshin) for reporting this issue and providing a test case.
+
+mesh diagnostics for 2d/3d
+--------------------------
+
+* [#185](https://github.com/devsim/devsim/issues/185)
+
+Print mesh diagnostics to screen when evaluating ``ElementEdgeCouple`` in both 2D and 3D.  For the entire mesh region, the unsigned volume calculated from the model, the signed volume, as well as the actual element volume from its node coordinates are presented.
+
+
+non delaunay mesh elements
+--------------------------
+
+* [#31](https://github.com/devsim/devsim/issues/31)
+
+Closing this issue as it appears that other work in this release will improve simulation results for meshes with circumcenters outside of their elements.  It is beyond the scope of this work to address elements which are non Delaunay or poor quality meshes in general.
+
+Python
+------
+
+pylance compatible docstrings
+-----------------------------
+
+* [#155](https://github.com/devsim/devsim/issues/155)
+
+Added ``devsim.error`` exception to the ``.pyi`` file.
+
+Thanks to [@CAOShurong](https://github.com/CAOShurong).
+
+Remove version attribute
+------------------------------
+
+* [#184](https://github.com/devsim/devsim/issues/184)
+
+PEP 396, which proposed standardizing a ``__version__`` module attribute, was withdrawn. Use
+
+.. code-block:: none
+
+    importlib.metadata.version("devsim")
+
+to get the installed package version or
+
+
+.. code-block:: none
+
+    devsim.get_parameter(name="info")["version"]
+
 Version 2.12.0
 ==============
 
